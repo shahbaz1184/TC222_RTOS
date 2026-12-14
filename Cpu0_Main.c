@@ -24,62 +24,17 @@
  * CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS 
  * IN THE SOFTWARE.
  *********************************************************************************************************************/
+#include <App/App_Schedular.h>
 #include "Ifx_Types.h"
 #include "IfxCpu.h"
 #include "IfxScuWdt.h"
-//#include "Task.h"
-#include "App_Config.h"
 #include "FreeRTOS.h"
 #include "task.h"
-#include "App_Schedular.h"
+#include "iLed.h"
 
 IFX_ALIGN(4) IfxCpu_syncEvent g_cpuSyncEvent = 0;
 
-//uint32 csaArray[CSA_SIZE * 16] __attribute__((aligned(64)));
-//#pragma align 64
-//static uint32 csaArrayPool[CSA_SIZE * 16];
 
-//void captureContext(void)
-//{
-//    basePcxi = __mfcr(CPU_PCXI);
-//    while(1);   // stay here
-//}
-
-//void Task1(void)
-//{
-////    TASK_BEGIN();
-//
-//    while(1)
-//    {
-//        // Do something
-//        // e.g. toggle LED1
-//        LedON();
-//        for (volatile int i=0; i<1000000; i++);
-////        TASK_DELAY(100);   // delay 1000 ticks
-////        TASK_YIELD();
-////        osSwitchContext();
-//    }
-//
-////    TASK_END();
-//}
-//
-//void Task2(void)
-//{
-////    TASK_BEGIN();
-//
-//    while(1)
-//    {
-//        // Do something else
-//        // e.g. toggle LED2
-//        LedOFF();
-//        for (volatile int i=0; i<1000000; i++);
-////        TASK_DELAY(200);   // delay 1000 ticks
-////        TASK_YIELD();
-////        osSwitchContext();
-//    }
-//
-////    TASK_END();
-//}
 
 
 void core0_main(void)
@@ -98,16 +53,12 @@ void core0_main(void)
     IfxCpu_emitEvent(&g_cpuSyncEvent);
     IfxCpu_waitEvent(&g_cpuSyncEvent, 1);
 
-//    app_init();
+
     initLed();
 
-    LedON();
-    // Initialize CSA
-    /* Create LED1 app task */
-//    xTaskCreate(task_app_led1, "APP LED1", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
+    /* For Testing */
+//    LedON();
 
-    /* Create LED2 app task */
-//    xTaskCreate(task_app_led2, "APP LED2", configMINIMAL_STACK_SIZE, NULL, 1, NULL);
 
     /* Initialize the main task table */
     App_Scheduler_Init();

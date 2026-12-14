@@ -1,0 +1,21 @@
+# AURIX Development Studio / TASKING Build Outputs
+TriCore Debug (TASKING)/
+TriCore Release (TASKING)/
+*.o
+*.src
+*.d
+*.elf
+*.hex
+*.map
+*.mdf
+*.tmp
+
+# Eclipse / ADS Metadata & Backup Files
+.metadata/
+.settings/*.prefs
+*.bak
+*~
+
+# OS Generated Files
+.DS_Store
+Thumbs.db

@@ -43,7 +43,13 @@ IfxPort_Pin_Config Led_1;
 /*********************************************************************************************************************/
 /*--------------------------------------------Private Variables/Constants--------------------------------------------*/
 /*********************************************************************************************************************/
-
+static const IfxPort_Pin g_LedPins[ LED_COUNT ] =
+{
+    { &MODULE_P02, 0 },   /* LED 1 -> 1 ms task    (500 Hz square wave on scope) */
+    { &MODULE_P02, 1 },   /* LED 2 -> 10 ms task   (50 Hz square wave on scope)  */
+    { &MODULE_P02, 2 },   /* LED 3 -> 100 ms task  (5 Hz visible blink)          */
+    { &MODULE_P02, 3 }    /* LED 4 -> 1000 ms task (0.5 Hz visible blink)        */
+};
 /*********************************************************************************************************************/
 /*------------------------------------------------Function Prototypes------------------------------------------------*/
 /*********************************************************************************************************************/
@@ -55,35 +61,54 @@ IfxPort_Pin_Config Led_1;
 
 void initLed(void)
 {
-    Led_1.port = &MODULE_P02;
-    Led_1.pinIndex = PIN0;
-    Led_1.mode = IfxPort_OutputIdx_general;
-    Led_1.padDriver = IfxPort_PadDriver_cmosAutomotiveSpeed1;
+//    Led_1.port = &MODULE_P02;
+//    Led_1.pinIndex = PIN0;
+//    Led_1.mode = IfxPort_OutputIdx_general;
+//    Led_1.padDriver = IfxPort_PadDriver_cmosAutomotiveSpeed1;
+//
+//    /* Initialize the pin's connected to LED to level high; will keep the LED turned off as default state */
+//    IfxPort_setPinHigh(Led_1.port, Led_1.pinIndex);
+//
+//    /* Set the pin's input/output mode for both pins connected to the LED's */
+//    IfxPort_setPinModeOutput(Led_1.port, Led_1.pinIndex, IfxPort_OutputMode_pushPull, Led_1.mode);
+//
+//    /* Set the pad driver mode for both pins connected to the LED's */
+//    IfxPort_setPinPadDriver(Led_1.port, Led_1.pinIndex, Led_1.padDriver);
 
-    /* Initialize the pin's connected to LED to level high; will keep the LED turned off as default state */
-    IfxPort_setPinHigh(Led_1.port, Led_1.pinIndex);
-
-    /* Set the pin's input/output mode for both pins connected to the LED's */
-    IfxPort_setPinModeOutput(Led_1.port, Led_1.pinIndex, IfxPort_OutputMode_pushPull, Led_1.mode);
-
-    /* Set the pad driver mode for both pins connected to the LED's */
-    IfxPort_setPinPadDriver(Led_1.port, Led_1.pinIndex, Led_1.padDriver);
+    for( uint8 i = 0U; i < ( uint8 ) LED_COUNT; i++ )
+    {
+        IfxPort_setPinHigh( g_LedPins[ i ].port, g_LedPins[ i ].pinIndex );
+        IfxPort_setPinModeOutput( g_LedPins[ i ].port, g_LedPins[ i ].pinIndex, IfxPort_OutputMode_pushPull, IfxPort_OutputIdx_general );
+        IfxPort_setPinPadDriver( g_LedPins[ i ].port, g_LedPins[ i ].pinIndex, IfxPort_PadDriver_cmosAutomotiveSpeed1 );
+    }
 }
 
 
-void LedON(void)
+void LedON(Led_Id_t id)
 {
-    IfxPort_setPinLow(Led_1.port, Led_1.pinIndex);
+//    IfxPort_setPinLow(Led_1.port, Led_1.pinIndex);
+    if( id < LED_COUNT )
+    {
+       IfxPort_setPinLow( g_LedPins[ id ].port, g_LedPins[ id ].pinIndex );
+    }
 }
 
 
-void LedOFF(void)
+void LedOFF(Led_Id_t id)
 {
-    IfxPort_setPinHigh(Led_1.port, Led_1.pinIndex);
+//    IfxPort_setPinHigh(Led_1.port, Led_1.pinIndex);
+    if( id < LED_COUNT )
+    {
+        IfxPort_setPinHigh( g_LedPins[ id ].port, g_LedPins[ id ].pinIndex );
+    }
 }
 
-void LedToggle(void)
+void LedToggle(Led_Id_t id)
 {
-    IfxPort_togglePin(Led_1.port, Led_1.pinIndex);
+//    IfxPort_togglePin(Led_1.port, Led_1.pinIndex);
+    if( id < LED_COUNT )
+    {
+        IfxPort_togglePin( g_LedPins[ id ].port, g_LedPins[ id ].pinIndex );
+    }
 }
 
